@@ -28,7 +28,7 @@ export function PrintableInventorySlip({ movement, shopName, unit, contactPhone,
     <article className="print-invoice" aria-label={`${isStockIn ? 'Phiếu nhập kho' : 'Phiếu xuất kho'} ${movement.itemName}`}>
       <header>
         {settings?.showInvoiceLogo && settings.logoUrl ? <img className="print-invoice-logo" src={settings.logoUrl} alt={`Logo ${businessName}`} /> : null}
-        <p>GHR · CHỨNG TỪ NỘI BỘ</p>
+        <p>SHOPIFY · CHỨNG TỪ NỘI BỘ</p>
         <h1>{businessName}</h1>
         {contactPhone ? <span>Điện thoại: {contactPhone}</span> : null}
         {address ? <span>Địa chỉ: {address}</span> : null}

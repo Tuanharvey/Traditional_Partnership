@@ -42,7 +42,7 @@ export function AuthForm({ mode }: AuthFormProps) {
   return (
     <main className="auth-layout">
       <div className="auth-aside">
-        <p className="eyebrow">GÁNH HÀNG RONG</p>
+        <p className="eyebrow">SHOPIFY</p>
         <h1>{isSignUp ? 'Mở gian hàng của riêng bạn.' : 'Chào mừng bạn trở lại.'}</h1>
         <p>Quản lý tác phẩm, theo dõi chi phí và kết nối với người yêu thủ công Việt.</p>
         <Link className="text-link" href="/">Về trang giới thiệu <span aria-hidden="true">→</span></Link>

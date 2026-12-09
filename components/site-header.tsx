@@ -4,10 +4,10 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="header-inner">
-        <Link className="brand-lockup" href="/" aria-label="Gánh hàng rong — trang chủ">
-          <span className="brand-symbol" aria-hidden="true">GHR</span>
+        <Link className="brand-lockup" href="/" aria-label="Shopify — trang chủ">
+          <span className="brand-symbol" aria-hidden="true">S</span>
           <span className="brand-name">
-            <strong>Gánh hàng rong</strong>
+            <strong>Shopify</strong>
             <small>Bảo tồn · Phát triển làng nghề</small>
           </span>
         </Link>

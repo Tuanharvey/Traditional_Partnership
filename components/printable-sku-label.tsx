@@ -7,9 +7,9 @@ export function PrintableSkuLabel({ product, shopName }: { product: LabelProduct
 
   return (
     <section className="print-sku-label" aria-label={`Nhãn SKU ${product.sku || product.name}`}>
-      <span className="print-sku-brand">GHR · {shopName}</span>
+      <span className="print-sku-brand">Shopify · {shopName}</span>
       <strong className="print-sku-name">{product.name}</strong>
-      <span className="print-sku-code">SKU: {product.sku || `GHR-${product.id.slice(0, 8).toUpperCase()}`}</span>
+      <span className="print-sku-code">SKU: {product.sku || `SHP-${product.id.slice(0, 8).toUpperCase()}`}</span>
       {product.barcode ? <span className="print-sku-code">Mã vạch: {product.barcode}</span> : null}
       <span className="print-sku-price">{new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND', maximumFractionDigits: 0 }).format(product.price)} / {product.unit}</span>
     </section>

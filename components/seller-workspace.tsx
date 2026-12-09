@@ -428,7 +428,7 @@ export function SellerWorkspace({ shop, products, orders, financialEntries, inve
       const url = URL.createObjectURL(file)
       const link = document.createElement('a')
       link.href = url
-      link.download = `ganh-hang-rong-${kind}-${reportFrom}-${reportTo}.csv`
+      link.download = `shopify-${kind}-${reportFrom}-${reportTo}.csv`
       link.click()
       window.setTimeout(() => URL.revokeObjectURL(url), 1000)
       notifySuccess('Bảng CSV đã được tải xuống và có thể mở bằng Excel.')
@@ -881,7 +881,7 @@ export function SellerWorkspace({ shop, products, orders, financialEntries, inve
                 <div className="editor-grid">
                   <div className="field"><div className="field-label-row"><label htmlFor="product-name">Tên sản phẩm</label><button className="text-button" type="button" onClick={() => openProductContentAssistant('name')}><Sparkles aria-hidden="true" /> Gợi ý bằng AI</button></div><input id="product-name" value={name} onChange={(event) => setName(event.target.value)} minLength={2} maxLength={120} placeholder="Nhập tên sản phẩm" required /></div>
                   <div className="field"><label htmlFor="product-category">Danh mục</label><select id="product-category" value={category} onChange={(event) => setCategory(event.target.value)}><option value="ceramics">Gốm sứ</option><option value="textiles">Dệt may</option><option value="bamboo">Mây tre</option><option value="lacquer">Sơn mài</option><option value="other">Khác</option></select></div>
-                  <div className="field"><label htmlFor="product-sku">Mã SKU</label><input id="product-sku" value={sku} onChange={(event) => setSku(event.target.value.toUpperCase())} minLength={2} maxLength={80} pattern="[A-Za-z0-9._-]+" title="Chỉ dùng chữ, số, dấu chấm, gạch ngang hoặc gạch dưới" placeholder="VD: GHR-GOM-001" required /></div>
+                  <div className="field"><label htmlFor="product-sku">Mã SKU</label><input id="product-sku" value={sku} onChange={(event) => setSku(event.target.value.toUpperCase())} minLength={2} maxLength={80} pattern="[A-Za-z0-9._-]+" title="Chỉ dùng chữ, số, dấu chấm, gạch ngang hoặc gạch dưới" placeholder="VD: SHP-GOM-001" required /></div>
                   <div className="field"><label htmlFor="product-barcode">Mã vạch <span>(không bắt buộc)</span></label><input id="product-barcode" value={barcode} onChange={(event) => setBarcode(event.target.value)} maxLength={80} placeholder="Quét hoặc nhập mã vạch" /></div>
                   <div className="field"><label htmlFor="product-unit">Đơn vị</label><input id="product-unit" value={unit} onChange={(event) => setUnit(event.target.value)} minLength={1} maxLength={24} required /></div>
                   <div className="field field-wide"><div className="field-label-row"><label htmlFor="product-description">Mô tả sản phẩm</label><button className="text-button" type="button" onClick={() => openProductContentAssistant('description')}><Sparkles aria-hidden="true" /> Viết mô tả bằng AI</button></div><textarea id="product-description" name="description" value={description} onChange={(event) => setDescription(event.target.value)} rows={5} maxLength={2000} placeholder="Chất liệu, kỹ thuật chế tác, kích thước và câu chuyện đằng sau sản phẩm…" /></div>

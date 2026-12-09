@@ -26,7 +26,7 @@ export function PrintableInvoice({ order, shopName, contactPhone, settings, vari
     <article className="print-invoice" aria-label={`${isPickList ? 'Phiếu nhặt hàng' : 'Bản in đơn hàng'} ${order.id.slice(0, 8)}`}>
       <header>
         {settings?.showInvoiceLogo && settings.logoUrl ? <img className="print-invoice-logo" src={settings.logoUrl} alt="Logo cửa hàng" /> : null}
-        <p>GHR · {isPickList ? 'PHIẾU NHẶT HÀNG' : 'PHIẾU BÁN HÀNG'}</p>
+        <p>SHOPIFY · {isPickList ? 'PHIẾU NHẶT HÀNG' : 'PHIẾU BÁN HÀNG'}</p>
         <h1>{settings?.businessName || shopName}</h1>
         <span>Đơn hàng #{order.id.slice(0, 8).toUpperCase()}</span>
         {contactPhone || settings?.adminEmail || address ? <div className="print-invoice-business-details">{contactPhone ? <span>Điện thoại cửa hàng: {contactPhone}</span> : null}{settings?.adminEmail ? <span>Email: {settings.adminEmail}</span> : null}{address ? <span>Địa chỉ: {address}</span> : null}</div> : null}

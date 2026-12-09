@@ -5,8 +5,8 @@ import { Analytics } from '@vercel/analytics/next'
 
 export const metadata: Metadata = {
   title: {
-    default: 'Gánh hàng rong — Làng nghề Việt Nam',
-    template: '%s · Gánh hàng rong',
+    default: 'Shopify — Làng nghề Việt Nam',
+    template: '%s · Shopify',
   },
   description: 'Không gian kết nối nghệ nhân, câu chuyện làng nghề và những tác phẩm thủ công Việt Nam.',
 }
@@ -24,7 +24,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <SiteHeader />
         {children}
         <footer className="site-footer">
-          <span>Gánh hàng rong</span>
+          <span>Shopify</span>
           <span>Gìn giữ nghề · Kết nối cộng đồng</span>
         </footer>
         <Analytics />

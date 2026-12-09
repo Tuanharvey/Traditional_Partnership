@@ -80,7 +80,7 @@ export function SellerPos({ products, onCreateOrder }: {
           <label className="pos-search"><Search aria-hidden="true" /><span className="sr-only">Tìm sản phẩm</span><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Tìm tên sản phẩm…" /></label>
           {visibleProducts.length ? <div className="pos-product-grid">{visibleProducts.map((product) => (
             <button className="pos-product-card" key={product.id} type="button" onClick={() => changeQuantity(product.id, 1)}>
-              <span className="pos-product-image">{product.imageUrls[0] ? <img src={product.imageUrls[0]} alt="" /> : <span aria-hidden="true">GHR</span>}</span>
+              <span className="pos-product-image">{product.imageUrls[0] ? <img src={product.imageUrls[0]} alt="" /> : <span aria-hidden="true">S</span>}</span>
               <strong>{product.name}</strong><span>{money.format(product.price)}</span><small>Còn {product.stockQuantity}</small>
             </button>
           ))}</div> : <div className="empty-state compact-empty"><h3>Chưa có sản phẩm đang bán</h3><p>Đăng sản phẩm và cập nhật tồn kho để bắt đầu tạo đơn tại quầy.</p></div>}

@@ -36,7 +36,7 @@ export function PrintableFinanceSlip({ entry, shopName, contactPhone, settings }
     <article className="print-invoice" aria-label={`${isReceipt ? 'Phiếu thu' : 'Phiếu chi'} ${entry.id.slice(0, 8)}`}>
       <header>
         {settings?.showInvoiceLogo && settings.logoUrl ? <img className="print-invoice-logo" src={settings.logoUrl} alt={`Logo ${businessName}`} /> : null}
-        <p>GHR · CHỨNG TỪ NỘI BỘ</p>
+        <p>SHOPIFY · CHỨNG TỪ NỘI BỘ</p>
         <h1>{businessName}</h1>
         {contactPhone ? <span>Điện thoại: {contactPhone}</span> : null}
         {address ? <span>Địa chỉ: {address}</span> : null}

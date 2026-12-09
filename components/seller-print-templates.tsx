@@ -118,7 +118,7 @@ export function SellerPrintTemplates({ shopName, contactPhone, settings, orders,
           {!hasRecord ? <p className="template-demo-note">Bản xem trước minh họa · Số liệu dưới đây không phải giao dịch thật.</p> : null}
           {previewOrder ? <article className={`template-paper${printingSample && !hasRecord ? ' printing-demo' : ''}`}>
             {printingSample && !hasRecord ? <p className="template-paper-demo-label">BẢN MẪU — DỮ LIỆU MINH HỌA, KHÔNG PHẢI CHỨNG TỪ GIAO DỊCH</p> : null}
-            <div className="template-paper-business">{settings?.showInvoiceLogo && settings.logoUrl ? <img className="template-paper-logo" src={settings.logoUrl} alt={`Logo ${settings.businessName || shopName}`} /> : null}<span>GHR</span><strong>{settings?.businessName || shopName}</strong><small>CHỨNG TỪ BÁN HÀNG</small></div>
+            <div className="template-paper-business">{settings?.showInvoiceLogo && settings.logoUrl ? <img className="template-paper-logo" src={settings.logoUrl} alt={`Logo ${settings.businessName || shopName}`} /> : null}<span>SHOPIFY</span><strong>{settings?.businessName || shopName}</strong><small>CHỨNG TỪ BÁN HÀNG</small></div>
             {contactPhone || settings?.adminEmail || storeAddress ? <p className="template-paper-business-details">{contactPhone ? `Điện thoại: ${contactPhone}` : ''}{settings?.adminEmail ? ` · ${settings.adminEmail}` : ''}{storeAddress ? ` · ${storeAddress}` : ''}</p> : null}
             <div className="template-paper-meta"><span>Mã đơn: <strong>#{previewOrder.id.slice(0, 8).toUpperCase()}</strong></span><span>Ngày tạo: <strong>{new Date(previewOrder.createdAt).toLocaleDateString('vi-VN')}</strong></span></div>
             <h4>{selected.title.toLocaleUpperCase('vi')}</h4>
@@ -130,7 +130,7 @@ export function SellerPrintTemplates({ shopName, contactPhone, settings, orders,
           </article> : null}
           {previewMovement ? <article className={`template-paper${printingSample && !hasRecord ? ' printing-demo' : ''}`}>
             {printingSample && !hasRecord ? <p className="template-paper-demo-label">BẢN MẪU — DỮ LIỆU MINH HỌA, KHÔNG PHẢI CHỨNG TỪ GIAO DỊCH</p> : null}
-            <div className="template-paper-business"><span>GHR</span><strong>{settings?.businessName || shopName}</strong><small>CHỨNG TỪ QUẢN LÝ KHO</small></div>
+            <div className="template-paper-business"><span>SHOPIFY</span><strong>{settings?.businessName || shopName}</strong><small>CHỨNG TỪ QUẢN LÝ KHO</small></div>
             <h4>{selected.title.toLocaleUpperCase('vi')}</h4>
             <div className="template-paper-meta"><span>Ngày ghi nhận: <strong>{new Date(previewMovement.occurredAt).toLocaleDateString('vi-VN')}</strong></span><span>Kho: <strong>Kho cửa hàng</strong></span></div>
             <table><thead><tr><th>Tên vật tư</th><th>Số lượng</th><th>Đơn giá</th><th>Thành tiền</th></tr></thead><tbody><tr><td>{previewMovement.itemName}</td><td>{previewMovement.quantity} {previewMovement.unit}</td><td>{money.format(previewMovement.unitCost)}</td><td>{money.format(previewMovement.quantity * previewMovement.unitCost)}</td></tr></tbody></table>
@@ -138,7 +138,7 @@ export function SellerPrintTemplates({ shopName, contactPhone, settings, orders,
           </article> : null}
           {previewEntry ? <article className={`template-paper cash-voucher-preview${printingSample && !hasRecord ? ' printing-demo' : ''}`}>
             {printingSample && !hasRecord ? <p className="template-paper-demo-label">BẢN MẪU — DỮ LIỆU MINH HỌA, KHÔNG PHẢI CHỨNG TỪ GIAO DỊCH</p> : null}
-            <div className="template-paper-business">{settings?.showInvoiceLogo && settings.logoUrl ? <img className="template-paper-logo" src={settings.logoUrl} alt={`Logo ${settings.businessName || shopName}`} /> : null}<span>GHR</span><strong>{settings?.businessName || shopName}</strong><small>CHỨNG TỪ NỘI BỘ</small></div>
+            <div className="template-paper-business">{settings?.showInvoiceLogo && settings.logoUrl ? <img className="template-paper-logo" src={settings.logoUrl} alt={`Logo ${settings.businessName || shopName}`} /> : null}<span>SHOPIFY</span><strong>{settings?.businessName || shopName}</strong><small>CHỨNG TỪ NỘI BỘ</small></div>
             {contactPhone || storeAddress ? <p className="template-paper-business-details">{contactPhone ? `Điện thoại: ${contactPhone}` : ''}{storeAddress ? ` · ${storeAddress}` : ''}</p> : null}
             <h4>{selected.title.toLocaleUpperCase('vi')}</h4>
             <div className="template-paper-meta"><span>Số phiếu: <strong>{previewEntry.entryDate.replaceAll('-', '')}</strong></span><span>Ngày lập: <strong>{new Date(`${previewEntry.entryDate}T12:00:00`).toLocaleDateString('vi-VN')}</strong></span></div>

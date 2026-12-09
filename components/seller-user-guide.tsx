@@ -80,7 +80,7 @@ export function SellerUserGuide({ onNavigate }: SellerUserGuideProps) {
     <section className="workspace-panel seller-user-guide" aria-labelledby="seller-guide-title">
       <div className="panel-heading">
         <div>
-          <p className="eyebrow">GÁNH HÀNG RONG · BẮT ĐẦU NHANH</p>
+          <p className="eyebrow">SHOPIFY · BẮT ĐẦU NHANH</p>
           <h2 id="seller-guide-title">Hướng dẫn sử dụng</h2>
           <p className="panel-description">Các bước ngắn gọn để thiết lập gian hàng và bắt đầu quản lý công việc của xưởng.</p>
         </div>

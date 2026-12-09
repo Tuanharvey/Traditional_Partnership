@@ -1,15 +1,12 @@
 <!--
 Sync Impact Report:
-- Version change: template -> 1.0.0 (initial ratification)
-- Modified principles:
-  - [PRINCIPLE_1_NAME] -> I. Kiến trúc & Ngăn xếp Công nghệ Chuẩn (Stack & App Router Architecture)
-  - [PRINCIPLE_2_NAME] -> II. Bảo toàn Kết nối Dữ liệu & Xác thực (Database & Auth Preservation - NON-NEGOTIABLE)
-  - [PRINCIPLE_3_NAME] -> III. Bảo vệ API Routes Hiện có (Existing API Routes Integrity)
-  - [PRINCIPLE_4_NAME] -> IV. Cách ly File Mẫu Cũ ở Thư mục Gốc (Legacy Root Files Isolation)
-  - [PRINCIPLE_5_NAME] -> V. Kiểm chứng Build Bắt buộc Sau Mỗi Thay đổi (Mandatory Build Verification Gate)
-- Added sections:
-  - Technology Stack & Integrations (from [SECTION_2_NAME])
-  - Development Workflow & Quality Gates (from [SECTION_3_NAME])
+- Version change: 1.0.0 -> 1.1.0 (MINOR: added Principle VI and continuous /ship workflow rule)
+- Modified principles: None
+- Added principles:
+  - VI. Đồng bộ & Triển khai Liên tục qua `/ship` (Continuous GitHub & Vercel Sync)
+- Modified sections:
+  - Development Workflow & Quality Gates (added mandatory post-edit / post-`/speckit.implement` `/ship` execution)
+  - Governance (updated principle count reference)
 - Removed sections: None
 - Follow-up TODOs: None
 -->
@@ -38,6 +35,10 @@ Các file mẫu/nguyên mẫu cũ ở thư mục gốc như `index.html`, `app.j
 
 Sau mỗi lần viết mới hoặc chỉnh sửa mã nguồn xong, BẮT BUỘC (MUST) thực thi lệnh `pnpm build` để kiểm tra lỗi biên dịch TypeScript, cấu trúc App Router và đóng gói sản phẩm trước khi kết thúc công việc. Không được coi bất kỳ thay đổi mã nguồn nào là hoàn tất nếu `pnpm build` chưa chạy thành công với mã thoát `0`.
 
+### VI. Đồng bộ & Triển khai Liên tục qua `/ship` (Continuous GitHub & Vercel Sync)
+
+Sau khi hoàn thành mỗi lần sửa code hoặc kết thúc bước `/speckit.implement`, BẮT BUỘC (MUST) tự động chạy ngay quy trình `/ship` (định nghĩa tại `.agent/workflows/ship.md`) để đẩy code lên nhánh `main` trên GitHub và kích hoạt Vercel cập nhật website online liên tục.
+
 ## Technology Stack & Integrations
 
 - **Framework & Runtime**: Next.js (App Router), React, TypeScript (`tsconfig.json`)
@@ -52,10 +53,11 @@ Sau mỗi lần viết mới hoặc chỉnh sửa mã nguồn xong, BẮT BUỘC
 - Mọi lệnh cài đặt phụ thuộc, kiểm tra kiểu và build BẮT BUỘC chạy thông qua `pnpm` (`pnpm build`, `pnpm typecheck`, `pnpm dev`).
 - Trước khi chỉnh sửa mã nguồn Next.js, lập trình viên/agent BẮT BUỘC kiểm tra hướng dẫn tương thích phiên bản tại `AGENTS.md` và `node_modules/next/dist/docs/`.
 - Cổng kiểm soát trước khi kết thúc: Sau mỗi lần chỉnh sửa code, BẮT BUỘC chạy `pnpm build` và xác nhận thành công trước khi báo cáo hoàn thành.
+- Quy trình đồng bộ liên tục: Sau khi hoàn thành mỗi lần sửa code hoặc kết thúc bước `/speckit.implement`, BẮT BUỘC tự động chạy ngay quy trình `/ship` (`.agent/workflows/ship.md`) để kiểm tra `git status`, `git add .`, `git commit`, và `git push origin main`, kích hoạt Vercel tự động deploy bản cập nhật lên môi trường online.
 - Không sửa đổi các file mẫu cũ ở thư mục gốc (`index.html`, `app.js`, v.v.) và không làm gián đoạn cấu hình kết nối Neon Postgres, Better Auth, Vercel Blob, Vercel AI Gateway và các routes trong `app/api/`.
 
 ## Governance
 
-Hiến pháp này có hiệu lực cao nhất đối với mọi quy trình đặc tả, lập kế hoạch và triển khai mã nguồn trong dự án Traditional Partnership. Mọi bản đặc tả (`/speckit-specify`), kế hoạch kỹ thuật (`/speckit-plan`), danh sách tác vụ (`/speckit-tasks`) và quá trình thực thi (`/speckit-implement`) BẮT BUỘC phải được kiểm tra tuân thủ năm nguyên tắc cốt lõi nêu trên. Mọi sửa đổi đối với hiến pháp này yêu cầu tài liệu hóa lý do thay đổi, cập nhật phiên bản theo chuẩn Semantic Versioning (`MAJOR` cho thay đổi phá vỡ hoặc gỡ bỏ nguyên tắc, `MINOR` cho bổ sung nguyên tắc/mục mới hoặc mở rộng quy định đáng kể, `PATCH` cho làm rõ câu chữ không đổi ngữ nghĩa) và cập nhật ngày sửa đổi gần nhất (`Last Amended`).
+Hiến pháp này có hiệu lực cao nhất đối với mọi quy trình đặc tả, lập kế hoạch và triển khai mã nguồn trong dự án Traditional Partnership. Mọi bản đặc tả (`/speckit-specify`), kế hoạch kỹ thuật (`/speckit-plan`), danh sách tác vụ (`/speckit-tasks`) và quá trình thực thi (`/speckit-implement`) BẮT BUỘC phải được kiểm tra tuân thủ sáu nguyên tắc cốt lõi nêu trên. Mọi sửa đổi đối với hiến pháp này yêu cầu tài liệu hóa lý do thay đổi, cập nhật phiên bản theo chuẩn Semantic Versioning (`MAJOR` cho thay đổi phá vỡ hoặc gỡ bỏ nguyên tắc, `MINOR` cho bổ sung nguyên tắc/mục mới hoặc mở rộng quy định đáng kể, `PATCH` cho làm rõ câu chữ không đổi ngữ nghĩa) và cập nhật ngày sửa đổi gần nhất (`Last Amended`).
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-09 | **Last Amended**: 2026-12-09
+**Version**: 1.1.0 | **Ratified**: 2026-12-09 | **Last Amended**: 2026-12-09

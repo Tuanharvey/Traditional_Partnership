@@ -12,7 +12,7 @@ export default function HomePage() {
     <main className="landing-page">
       <section className="landing-hero" aria-labelledby="landing-title">
         <div className="hero-copy">
-          <p className="eyebrow">GÁNH HÀNG RONG · LÀNG NGHỀ VIỆT NAM</p>
+          <p className="eyebrow">SHOPIFY · LÀNG NGHỀ VIỆT NAM</p>
             <h1 id="landing-title">Gìn giữ tinh hoa.<br />Mở lối tương lai.</h1>
           <p className="hero-lede">
             Một không gian chung để gìn giữ câu chuyện làng nghề, hỗ trợ nghệ nhân phát triển và đưa những tác phẩm thủ công đến gần hơn với khách hàng.
@@ -43,7 +43,7 @@ export default function HomePage() {
         </div>
         <div className="mission-copy">
           <p>
-            Gánh hàng rong đồng hành cùng các nghệ nhân độc lập và cơ sở thủ công quy mô nhỏ tại Việt Nam, đặc biệt những cộng đồng còn hạn chế nguồn lực. Chúng tôi phát triển công cụ quản lý tài chính dễ tiếp cận, hỗ trợ quảng bá và tạo thêm cơ hội kết nối thương mại — để mỗi xưởng có thể phát triển bền vững mà vẫn gìn giữ giá trị văn hóa trong nghề.
+            Shopify đồng hành cùng các nghệ nhân độc lập và cơ sở thủ công quy mô nhỏ tại Việt Nam, đặc biệt những cộng đồng còn hạn chế nguồn lực. Chúng tôi phát triển công cụ quản lý tài chính dễ tiếp cận, hỗ trợ quảng bá và tạo thêm cơ hội kết nối thương mại — để mỗi xưởng có thể phát triển bền vững mà vẫn gìn giữ giá trị văn hóa trong nghề.
           </p>
           <p className="draft-note">Giai đoạn đầu tập trung tại Hà Nội; tầm nhìn dài hạn là mở rộng kết nối tới Hội An, Sa Pa và những vùng nghề giàu bản sắc trên cả nước.</p>
         </div>
@@ -94,7 +94,7 @@ export default function HomePage() {
           </div>
         ) : (
           <div className="member-empty">
-            <span className="member-mark" aria-hidden="true">GHR</span>
+            <span className="member-mark" aria-hidden="true">S</span>
             <p>Không dùng hồ sơ giả. Chúng tôi sẽ giới thiệu đúng những thành viên bạn gửi.</p>
           </div>
         )}

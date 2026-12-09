@@ -125,7 +125,7 @@ export function ShopCatalog({ products }: ShopCatalogProps) {
           {visibleProducts.map((product) => (
             <article className="product-card" key={product.id}>
               <div className="product-image-wrap">
-                {product.imageUrls[0] ? <img src={product.imageUrls[0]} alt={product.name} loading="lazy" /> : <div className="product-image-empty" aria-hidden="true">GHR</div>}
+                {product.imageUrls[0] ? <img src={product.imageUrls[0]} alt={product.name} loading="lazy" /> : <div className="product-image-empty" aria-hidden="true">S</div>}
                 <span className="product-category">{categoryNames[product.category] ?? product.category}</span>
               </div>
               <div className="product-card-content">
@@ -144,7 +144,7 @@ export function ShopCatalog({ products }: ShopCatalogProps) {
         </div>
       ) : (
         <div className="empty-state catalog-empty">
-          <span className="empty-mark" aria-hidden="true">GHR</span>
+          <span className="empty-mark" aria-hidden="true">S</span>
           <h3>{products.length ? 'Chưa có sản phẩm phù hợp.' : 'Những tác phẩm đầu tiên sẽ xuất hiện tại đây.'}</h3>
           <p>{products.length ? 'Thử tìm bằng từ khóa khác hoặc xem tất cả danh mục.' : 'Gian hàng hiện chưa có tác phẩm đăng bán. Nghệ nhân có thể bắt đầu xây dựng bộ sưu tập của mình.'}</p>
           {products.length ? (

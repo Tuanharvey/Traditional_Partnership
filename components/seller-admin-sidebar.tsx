@@ -103,8 +103,8 @@ export function SellerAdminSidebar({ activeSection, onSelect, newOrderCount, sho
   return (
     <aside className="seller-admin-sidebar">
       <div className="admin-brand">
-        <span className="admin-brand-mark" aria-hidden="true">GHR</span>
-        <span className="admin-brand-name">Gánh hàng rong</span>
+        <span className="admin-brand-mark" aria-hidden="true">S</span>
+        <span className="admin-brand-name">Shopify</span>
       </div>
       <div className="admin-shop-switcher">
         <span className="admin-shop-avatar" aria-hidden="true">{shopName.slice(0, 1).toLocaleUpperCase()}</span>
